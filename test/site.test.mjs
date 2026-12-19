@@ -99,9 +99,9 @@ test('no link to the expired scopelock.app domain', () => {
   assert.equal(html.includes('scopelock.app'), false);
 });
 
-// Names and repo URLs of the two new entries are not final: replace before publishing.
-test('placeholders replaced before publishing', { todo: 'fill names and repo URLs' }, () => {
-  assert.equal(/REPO_URL_TBD|TRADING_AUDIT_NAME|TRANSCRIPT_TOOL_NAME/.test(html), false);
+// Repo URLs of the two new entries are not final: replace before publishing.
+test('placeholders replaced before publishing', { todo: 'fill repo URLs' }, () => {
+  assert.equal(/REPO_URL_TBD/.test(html), false);
 });
 
 test('filter helper', async () => {
