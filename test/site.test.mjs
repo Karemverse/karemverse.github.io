@@ -45,7 +45,7 @@ test('revenue badges target existing product cards', () => {
 });
 
 test('local assets referenced by the page exist', () => {
-  const refs = [...html.matchAll(/(?:src|href)="((?!https?:|#|data:|REPO_URL_TBD)[^"]+)"/g)].map((r) => r[1]);
+  const refs = [...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+)"/g)].map((r) => r[1]);
   assert.ok(refs.length > 0);
   for (const r of refs) assert.ok(existsSync(join(root, r)), `missing ${r}`);
 });
@@ -79,7 +79,9 @@ const PUBLIC_REPOS = new Set([
   'KaremBenChikha/agv-hybride', 'KaremBenChikha/smart-aquarium', 'KaremBenChikha/ball-and-beam',
   'KaremBenChikha/face-mask-detection', 'KaremBenChikha/object-detection-yolo',
   'KaremBenChikha/image-classification-sagemaker', 'KaremBenChikha/simple-image-classification',
-  'Karemverse/homelab', 'Karemverse/karemverse.github.io',
+  'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
+  // Expected 404 until it is made public (planned, 2026-12-18).
+  'KaremBenChikha/forex-autopsy',
 ]);
 
 test('repo links point only at public repos', () => {
@@ -99,8 +101,7 @@ test('no link to the expired scopelock.app domain', () => {
   assert.equal(html.includes('scopelock.app'), false);
 });
 
-// Repo URLs of the two new entries are not final: replace before publishing.
-test('placeholders replaced before publishing', { todo: 'fill repo URLs' }, () => {
+test('no placeholders left', () => {
   assert.equal(/REPO_URL_TBD/.test(html), false);
 });
 
