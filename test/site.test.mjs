@@ -79,7 +79,8 @@ const PUBLIC_REPOS = new Set([
   'KaremBenChikha/agv-hybride', 'KaremBenChikha/smart-aquarium', 'KaremBenChikha/ball-and-beam',
   'KaremBenChikha/face-mask-detection', 'KaremBenChikha/object-detection-yolo',
   'KaremBenChikha/image-classification-sagemaker', 'KaremBenChikha/simple-image-classification',
-  'Karemverse/homelab', 'Karemverse/karemverse.github.io',
+  'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
+  'KaremBenChikha/forex-autopsy',
 ]);
 
 test('repo links point only at public repos', () => {
@@ -88,10 +89,19 @@ test('repo links point only at public repos', () => {
   for (const r of repos) assert.ok(PUBLIC_REPOS.has(r), r);
 });
 
-test('private cards have no link', () => {
-  for (const m of html.matchAll(/<article class="card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)) {
-    if (m[1].includes('badge private')) assert.equal(m[1].includes('href='), false);
+test('private and unlinked cards have no link', () => {
+  for (const m of html.matchAll(/<article class="card([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)) {
+    if (m[2].includes('badge private') || m[1].includes('nolink')) assert.equal(m[2].includes('href='), false);
   }
+});
+
+// Expired domains must not be linked or shown as live.
+test('no link to the expired scopelock.app domain', () => {
+  assert.equal(html.includes('scopelock.app'), false);
+});
+
+test('no placeholders left', () => {
+  assert.equal(/REPO_URL_TBD/.test(html), false);
 });
 
 test('filter helper', async () => {
