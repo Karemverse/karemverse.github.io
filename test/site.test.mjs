@@ -80,7 +80,6 @@ const PUBLIC_REPOS = new Set([
   'KaremBenChikha/face-mask-detection', 'KaremBenChikha/object-detection-yolo',
   'KaremBenChikha/image-classification-sagemaker', 'KaremBenChikha/simple-image-classification',
   'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
-  // Expected 404 until it is made public (planned, 2026-12-18).
   'KaremBenChikha/forex-autopsy',
 ]);
 
