@@ -45,7 +45,7 @@ test('revenue badges target existing product cards', () => {
 });
 
 test('local assets referenced by the page exist', () => {
-  const refs = [...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+)"/g)].map((r) => r[1]);
+  const refs = [...html.matchAll(/(?:src|href)="((?!https?:|#|data:|REPO_URL_TBD)[^"]+)"/g)].map((r) => r[1]);
   assert.ok(refs.length > 0);
   for (const r of refs) assert.ok(existsSync(join(root, r)), `missing ${r}`);
 });
@@ -88,10 +88,20 @@ test('repo links point only at public repos', () => {
   for (const r of repos) assert.ok(PUBLIC_REPOS.has(r), r);
 });
 
-test('private cards have no link', () => {
-  for (const m of html.matchAll(/<article class="card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)) {
-    if (m[1].includes('badge private')) assert.equal(m[1].includes('href='), false);
+test('private and unlinked cards have no link', () => {
+  for (const m of html.matchAll(/<article class="card([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)) {
+    if (m[2].includes('badge private') || m[1].includes('nolink')) assert.equal(m[2].includes('href='), false);
   }
+});
+
+// Expired domains must not be linked or shown as live.
+test('no link to the expired scopelock.app domain', () => {
+  assert.equal(html.includes('scopelock.app'), false);
+});
+
+// Names and repo URLs of the two new entries are not final: replace before publishing.
+test('placeholders replaced before publishing', { todo: 'fill names and repo URLs' }, () => {
+  assert.equal(/REPO_URL_TBD|TRADING_AUDIT_NAME|TRANSCRIPT_TOOL_NAME/.test(html), false);
 });
 
 test('filter helper', async () => {
