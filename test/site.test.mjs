@@ -81,7 +81,6 @@ const PUBLIC_REPOS = new Set([
   'KaremBenChikha/image-classification-sagemaker', 'KaremBenChikha/simple-image-classification',
   'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
   'KaremBenChikha/forex-autopsy',
-  // Expected 404 until it is made public: do not merge before that.
   'KaremBenChikha/rattle-bench',
 ]);
 
