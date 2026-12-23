@@ -81,6 +81,7 @@ const PUBLIC_REPOS = new Set([
   'KaremBenChikha/image-classification-sagemaker', 'KaremBenChikha/simple-image-classification',
   'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
   'KaremBenChikha/forex-autopsy',
+  'KaremBenChikha/rattle-bench',
 ]);
 
 test('repo links point only at public repos', () => {
@@ -102,6 +103,14 @@ test('no link to the expired scopelock.app domain', () => {
 
 test('no placeholders left', () => {
   assert.equal(/REPO_URL_TBD/.test(html), false);
+});
+
+// Rattle is a preview: the card must not present it as ready for real use.
+test('rattle-bench card keeps its caveats', () => {
+  const card = [...html.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes('>rattle-bench<'));
+  assert.ok(card);
+  assert.match(card, /unmaintained research-preview/);
+  assert.match(card, /Rust is still the pick for real work/);
 });
 
 test('filter helper', async () => {
