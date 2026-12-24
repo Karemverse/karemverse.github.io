@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Karem Ben Chikha</title>
-<meta name="description" content="Karem Ben Chikha, aerospace and systems engineer. Builds KaremVerse SaaS products and open-source tools.">
+<meta name="description" content="Karem Ben Chikha, aerospace and systems engineer. Builds Karemverse SaaS products and open-source tools.">
 <meta property="og:title" content="Karem Ben Chikha">
-<meta property="og:description" content="Aerospace and systems engineer. Builds KaremVerse SaaS products and open-source tools.">
-<meta property="og:image" content="https://karemverse.github.io/profile.jpg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="profile.jpg">
+<meta property="og:description" content="Aerospace and systems engineer. Builds Karemverse SaaS products and open-source tools.">
+<meta property="og:image" content="https://karemverse.github.io/assets/karemverse-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/karemverse-icon.png">
+<link rel="apple-touch-icon" href="assets/karemverse-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,6 +183,9 @@
   .tag { color: var(--faint); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
   .extra { position: relative; z-index: 1; color: var(--muted); text-underline-offset: 3px; }
   .extra:hover { color: var(--text); }
+  .universe { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 20px; }
+  .badge.soon { color: #ffb347; }
+  .paused { color: var(--faint); font-size: 13px; margin-top: 12px; }
   .badge.private { color: var(--faint); }
 </style>
 </head>
@@ -191,7 +195,7 @@
     <img class="avatar" src="profile.jpg" alt="Karem Ben Chikha">
     <h1>Karem Ben Chikha</h1>
     <p class="lede">Aerospace and systems engineer at <b>MTLS Aerostructure</b>. On the side I build SaaS products, embedded and robotics systems, and math-heavy simulations.</p>
-    <p class="facts"><b>4</b> products under <a href="https://github.com/Karemverse">KaremVerse</a>, <b>16</b> projects across software, embedded systems and math.</p>
+    <p class="facts"><b>4</b> products under <a href="https://github.com/Karemverse">Karemverse</a>, <b>16</b> projects across software, embedded systems and math.</p>
     <a class="cta" href="https://linkedin.com/in/karem-ben-chikha">Get in touch</a>
     <div class="socials">
       <a href="https://github.com/KaremBenChikha"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>
@@ -211,6 +215,7 @@
   </aside>
 
   <main>
+    <img class="universe" src="assets/karemverse-banner.jpg" width="1500" height="500" alt="Karemverse: Inviteo, Stoxx, CreatorPay and Ejectpad as planets around a K">
     <section class="panel chart" aria-label="Last 12 months">
       <div class="chart-head">
         <span class="big" id="total"></span>
@@ -238,25 +243,26 @@
         <div class="chips"><span>Next.js</span><span>AWS</span><span>Stripe</span></div>
         <div class="card-foot"><span class="domain">inviteo.design</span></div>
       </article>
-      <article class="card" data-product="creatorpay">
-        <div class="card-top"><div class="icon"><img src="assets/creatorpay.svg" alt=""></div><div class="name"><a class="stretch" href="https://creatorpay.app">CreatorPay</a></div><span class="badge live">Live</span></div>
-        <div class="desc">The invoice that chases itself: branded invoices for creators and influencers, paid by the brand straight to the creator.</div>
-        <div class="chips"><span>Next.js</span><span>AWS</span><span>DynamoDB</span></div>
-        <div class="card-foot"><span class="domain">creatorpay.app</span></div>
-      </article>
-      <article class="card nolink" data-product="scopelock">
-        <div class="card-top"><div class="icon"><img src="assets/scopelock.svg" alt=""></div><div class="name">ScopeLock</div><span class="badge">Paused</span></div>
-        <div class="desc">Detects billable scope changes in client messages for contractors and drafts change orders.</div>
-        <div class="chips"><span>Next.js</span><span>Clerk</span><span>Supabase</span></div>
-        <div class="card-foot"></div>
-      </article>
       <article class="card" data-product="stoxx">
-        <div class="card-top"><div class="icon">S</div><div class="name"><a class="stretch" href="https://www.stoxx.app">Stoxx</a></div><span class="badge live">Live</span></div>
+        <div class="card-top"><div class="icon"><img src="assets/stoxx.svg" alt=""></div><div class="name"><a class="stretch" href="https://www.stoxx.app">Stoxx</a></div><span class="badge live">Live</span></div>
         <div class="desc">Adjusted cost base and capital gains for Canadian self-directed investors, in French and English. Your trades are computed in the browser and never leave your computer in the clear.</div>
         <div class="chips"><span>Next.js</span><span>AWS</span><span>DynamoDB</span></div>
         <div class="card-foot"><span class="domain">stoxx.app</span></div>
       </article>
+      <article class="card" data-product="creatorpay">
+        <div class="card-top"><div class="icon"><img src="assets/creatorpay.svg" alt=""></div><div class="name"><a class="stretch" href="https://creatorpay.app">CreatorPay</a></div><span class="badge live">Live</span></div>
+        <div class="desc">The invoice that chases itself: branded invoices for creators and influencers that send their own payment reminders. The brand pays the creator directly.</div>
+        <div class="chips"><span>Next.js</span><span>AWS</span><span>DynamoDB</span></div>
+        <div class="card-foot"><span class="domain">creatorpay.app</span></div>
+      </article>
+      <article class="card nolink" data-product="ejectpad">
+        <div class="card-top"><div class="icon"><img src="assets/ejectpad.svg" alt=""></div><div class="name">Ejectpad</div><span class="badge soon">Coming soon</span></div>
+        <div class="desc">A space game that teaches developers to run a real Next.js app in their own AWS account, one quest at a time. 22 quests, the first 3 free.</div>
+        <div class="chips"><span>Next.js</span><span>AWS</span><span>Gamified course</span></div>
+        <div class="card-foot"><span class="domain">ejectpad.com</span></div>
+      </article>
     </div>
+    <p class="paused">Paused: ScopeLock, which finds billable scope changes in client messages for contractors.</p>
     </section>
     <section class="proj" data-section="agents">
     <div class="sec"><h2>AI agents &amp; dev tools</h2><span>5</span></div>
