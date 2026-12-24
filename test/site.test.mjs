@@ -41,7 +41,7 @@ test('helpers', async () => {
 });
 
 test('revenue badges target existing product cards', () => {
-  for (const id of ['inviteo', 'creatorpay', 'scopelock', 'stoxx']) assert.ok(html.includes(`data-product="${id}"`), id);
+  for (const id of ['inviteo', 'stoxx', 'creatorpay', 'ejectpad']) assert.ok(html.includes(`data-product="${id}"`), id);
 });
 
 test('local assets referenced by the page exist', () => {
@@ -117,4 +117,21 @@ test('filter helper', async () => {
   const app = await import(join(root, 'app.js'));
   assert.deepEqual(app.visibleSections('all', ['a', 'b']), ['a', 'b']);
   assert.deepEqual(app.visibleSections('b', ['a', 'b']), ['b']);
+});
+
+const productCards = () => [...html.matchAll(/<article class="card[^>]*data-product="([a-z]+)">([\s\S]*?)<\/article>/g)];
+
+test('the four Karemverse products are shown, in the banner order', () => {
+  assert.deepEqual(productCards().map((m) => m[1]), ['inviteo', 'stoxx', 'creatorpay', 'ejectpad']);
+  const alt = html.match(/class="universe"[^>]*alt="([^"]+)"/)[1];
+  for (const name of ['Inviteo', 'Stoxx', 'CreatorPay', 'Ejectpad']) assert.ok(alt.includes(name), name);
+});
+
+test('sidebar product count matches the product cards', () => {
+  assert.equal(Number(html.match(/<b>(\d+)<\/b> products under/)[1]), productCards().length);
+});
+
+// Until ejectpad.com is open to visitors, its card says so and links nowhere.
+test('a product is either live with a link, or coming soon without one', () => {
+  for (const [, name, body] of productCards()) assert.equal(body.includes('badge live'), body.includes('href='), name);
 });
