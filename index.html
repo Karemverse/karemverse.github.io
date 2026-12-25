@@ -179,6 +179,7 @@
   .stretch { text-decoration: none; }
   .stretch::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
   .card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12.5px; }
+  .card-foot .paper { position: relative; z-index: 2; margin-left: auto; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
   .card-foot:empty { display: none; }
   .tag { color: var(--faint); border: 1px dashed var(--line); border-radius: 6px; padding: 1px 7px; font-size: 11.5px; }
   .extra { position: relative; z-index: 1; color: var(--muted); text-underline-offset: 3px; }
@@ -353,7 +354,7 @@
         <div class="card-top"><div class="icon">🌍</div><div class="name"><a class="stretch" href="https://github.com/KaremBenChikha/parallel-universes">parallel-universes</a></div><span class="badge">Research</span></div>
         <div class="desc">A simulated society with one changed law. When the order of steps matters, copying mistakes kill more than twice as many people, while knowledge hardly drops. A toy model with a 5-page paper, not peer reviewed.</div>
         <div class="chips"><span>Rust</span><span>Simulation</span><span>LaTeX</span></div>
-        <div class="card-foot"><span class="tag">Personal</span></div>
+        <div class="card-foot"><span class="tag">Personal</span><a class="paper" href="papers/guess-first.pdf">White paper (PDF)</a></div>
       </article>
     </div>
     </section>

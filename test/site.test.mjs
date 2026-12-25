@@ -122,6 +122,12 @@ test('parallel-universes card keeps its caveats', () => {
   assert.match(card, /not peer reviewed/);
 });
 
+test('the white paper is a real PDF, linked from its card', () => {
+  const card = [...html.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes('>parallel-universes<'));
+  assert.match(card, /class="paper" href="papers\/guess-first\.pdf"/);
+  assert.equal(readFileSync(join(root, 'papers/guess-first.pdf')).subarray(0, 5).toString(), '%PDF-');
+});
+
 test('filter helper', async () => {
   const app = await import(join(root, 'app.js'));
   assert.deepEqual(app.visibleSections('all', ['a', 'b']), ['a', 'b']);
