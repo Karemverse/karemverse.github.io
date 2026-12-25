@@ -82,6 +82,7 @@ const PUBLIC_REPOS = new Set([
   'Karemverse/homelab', 'Karemverse/karemverse.github.io', 'KaremBenChikha/tubescribe',
   'KaremBenChikha/forex-autopsy',
   'KaremBenChikha/rattle-bench',
+  'KaremBenChikha/parallel-universes',
 ]);
 
 test('repo links point only at public repos', () => {
@@ -111,6 +112,14 @@ test('rattle-bench card keeps its caveats', () => {
   assert.ok(card);
   assert.match(card, /unmaintained research-preview/);
   assert.match(card, /Rust is still the pick for real work/);
+});
+
+// The study is a toy model: the card must say so.
+test('parallel-universes card keeps its caveats', () => {
+  const card = [...html.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes('>parallel-universes<'));
+  assert.ok(card);
+  assert.match(card, /toy model/);
+  assert.match(card, /not peer reviewed/);
 });
 
 test('filter helper', async () => {
