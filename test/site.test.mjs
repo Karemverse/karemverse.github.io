@@ -52,7 +52,7 @@ test('local assets referenced by the page exist', () => {
 
 test('section counts match the cards shown', () => {
   const parts = html.split('<section class="proj"').slice(1);
-  assert.equal(parts.length, 6);
+  assert.equal(parts.length, 5);
   for (const part of parts) {
     const block = part.split('</section>')[0];
     const n = Number(block.match(/<h2>[^<]+<\/h2><span>(\d+)<\/span>/)[1]);
@@ -181,4 +181,20 @@ test('product links use their final address', () => {
     if (name === 'stoxx') assert.match(body, /href="https:\/\/stoxx\.app"/);
   }
   assert.equal(html.includes('www.stoxx.app'), false);
+});
+
+// Removed 2026-12-25 at Karem's request: private cards with nothing to open, and the homelab card
+// whose template (Docker, n8n) no longer matches the server. Keep them off unless he asks.
+test('removed cards stay removed', () => {
+  for (const gone of ['badge private', 'Options Lab', 'S&amp;P 500 behavior lab', 'data-section="infra"', 'data-filter="infra"', 'github.com/Karemverse/homelab']) {
+    assert.equal(html.includes(gone), false, gone);
+  }
+});
+
+// The indexed LinkedIn profile is /in/karembenchikha (checked 2026-12-25); both links use it.
+test('social links point at the right profiles', () => {
+  assert.equal(html.includes('linkedin.com/in/karem-ben-chikha'), false);
+  assert.equal((html.match(/href="https:\/\/www\.linkedin\.com\/in\/karembenchikha"/g) || []).length, 2);
+  assert.ok(html.includes('href="https://github.com/KaremBenChikha"'));
+  assert.ok(html.includes('href="https://x.com/karemverse"'));
 });
