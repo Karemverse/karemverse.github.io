@@ -150,3 +150,35 @@ test('sidebar product count matches the product cards', () => {
 test('a product is either live with a link, or coming soon without one', () => {
   for (const [, name, body] of productCards()) assert.equal(body.includes('badge live'), body.includes('href='), name);
 });
+
+// Search engines and share previews: one canonical address, listed in the sitemap that robots.txt names.
+test('canonical address, sitemap and robots agree', () => {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  assert.equal(canonical, 'https://karemverse.github.io/');
+  assert.equal(html.match(/<meta property="og:url" content="([^"]+)">/)[1], canonical);
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes(canonical));
+  for (const l of locs) assert.ok(existsSync(join(root, l.replace(canonical, '') || 'index.html')), l);
+  assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/karemverse\.github\.io\/sitemap\.xml$/m);
+});
+
+// ejectpad.com says 16 quests, the first 3 free (checked 2026-12-25). Change both together.
+test('Ejectpad card matches the course on ejectpad.com', () => {
+  const body = productCards().find((m) => m[1] === 'ejectpad')[2];
+  assert.match(body, /16 quests, the first 3 free/);
+  assert.equal(/22 quests/.test(html), false);
+});
+
+test('rattle-bench card says the proof did not cover overload', () => {
+  const card = [...html.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes('>rattle-bench<'));
+  assert.match(card, /did not cover overload/);
+});
+
+// Product links go straight to the address that answers, not through a redirect.
+test('product links use their final address', () => {
+  for (const [, name, body] of productCards()) {
+    if (name === 'stoxx') assert.match(body, /href="https:\/\/stoxx\.app"/);
+  }
+  assert.equal(html.includes('www.stoxx.app'), false);
+});
