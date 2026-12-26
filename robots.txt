@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karemverse.github.io/sitemap.xml

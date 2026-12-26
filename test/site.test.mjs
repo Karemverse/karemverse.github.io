@@ -52,7 +52,7 @@ test('local assets referenced by the page exist', () => {
 
 test('section counts match the cards shown', () => {
   const parts = html.split('<section class="proj"').slice(1);
-  assert.equal(parts.length, 6);
+  assert.equal(parts.length, 5);
   for (const part of parts) {
     const block = part.split('</section>')[0];
     const n = Number(block.match(/<h2>[^<]+<\/h2><span>(\d+)<\/span>/)[1]);
@@ -149,4 +149,52 @@ test('sidebar product count matches the product cards', () => {
 // Until ejectpad.com is open to visitors, its card says so and links nowhere.
 test('a product is either live with a link, or coming soon without one', () => {
   for (const [, name, body] of productCards()) assert.equal(body.includes('badge live'), body.includes('href='), name);
+});
+
+// Search engines and share previews: one canonical address, listed in the sitemap that robots.txt names.
+test('canonical address, sitemap and robots agree', () => {
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1];
+  assert.equal(canonical, 'https://karemverse.github.io/');
+  assert.equal(html.match(/<meta property="og:url" content="([^"]+)">/)[1], canonical);
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(locs.includes(canonical));
+  for (const l of locs) assert.ok(existsSync(join(root, l.replace(canonical, '') || 'index.html')), l);
+  assert.match(readFileSync(join(root, 'robots.txt'), 'utf8'), /^Sitemap: https:\/\/karemverse\.github\.io\/sitemap\.xml$/m);
+});
+
+// ejectpad.com says 16 quests, the first 3 free (checked 2026-12-25). Change both together.
+test('Ejectpad card matches the course on ejectpad.com', () => {
+  const body = productCards().find((m) => m[1] === 'ejectpad')[2];
+  assert.match(body, /16 quests, the first 3 free/);
+  assert.equal(/22 quests/.test(html), false);
+});
+
+test('rattle-bench card says the proof did not cover overload', () => {
+  const card = [...html.matchAll(/<article class="card[\s\S]*?<\/article>/g)].map((m) => m[0]).find((c) => c.includes('>rattle-bench<'));
+  assert.match(card, /did not cover overload/);
+});
+
+// Product links go straight to the address that answers, not through a redirect.
+test('product links use their final address', () => {
+  for (const [, name, body] of productCards()) {
+    if (name === 'stoxx') assert.match(body, /href="https:\/\/stoxx\.app"/);
+  }
+  assert.equal(html.includes('www.stoxx.app'), false);
+});
+
+// Removed 2026-12-25 at Karem's request: private cards with nothing to open, and the homelab card
+// whose template (Docker, n8n) no longer matches the server. Keep them off unless he asks.
+test('removed cards stay removed', () => {
+  for (const gone of ['badge private', 'Options Lab', 'S&amp;P 500 behavior lab', 'data-section="infra"', 'data-filter="infra"', 'github.com/Karemverse/homelab']) {
+    assert.equal(html.includes(gone), false, gone);
+  }
+});
+
+// The indexed LinkedIn profile is /in/karembenchikha (checked 2026-12-25); both links use it.
+test('social links point at the right profiles', () => {
+  assert.equal(html.includes('linkedin.com/in/karem-ben-chikha'), false);
+  assert.equal((html.match(/href="https:\/\/www\.linkedin\.com\/in\/karembenchikha"/g) || []).length, 2);
+  assert.ok(html.includes('href="https://github.com/KaremBenChikha"'));
+  assert.ok(html.includes('href="https://x.com/karemverse"'));
 });
